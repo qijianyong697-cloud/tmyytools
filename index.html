@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScreenGuard Pro - 专业屏幕监控与自动化解决方案</title>
+    <style>
+        :root {
+            --primary-color: #1677ff; /* 支付宝蓝 */
+            --bg-color: #f5f7fa;
+            --text-main: #1f2329;
+            --text-sub: #646a73;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        /* 导航栏 */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            margin-left: 20px;
+            font-weight: 500;
+        }
+        .btn-buy {
+            background-color: var(--primary-color);
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: opacity 0.3s;
+        }
+        
+        /* 首屏 Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e6f4ff 0%, #ffffff 100%);
+            padding: 80px 5%;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-sub);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        /* 功能特性 */
+        .features {
+            padding: 60px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* 价格方案 (核心截图区) */
+        .pricing {
+            background: #fff;
+            padding: 80px 5%;
+            text-align: center;
+        }
+        .pricing h2 {
+            font-size: 2rem;
+            margin-bottom: 50px;
+        }
+        .price-card {
+            background: #fff;
+            border: 2px solid var(--primary-color);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 400px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(22, 119, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #ff4d4f;
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .price {
+            font-size: 3rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .price span {
+            font-size: 1rem;
+            color: var(--text-sub);
+            font-weight: normal;
+        }
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            text-align: left;
+        }
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .features-list li::before {
+            content: "✓";
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .buy-btn-large {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* 模拟支付弹窗 (用于第三张截图) */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none; /* 默认隐藏，截图时手动改为 flex 或 display:block */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .pay-modal {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: #f0f0f0;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            border: 1px dashed #ccc;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 首页头部 (截图用) -->
+    <header>
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            ScreenGuard Pro
+        </div>
+        <nav class="nav-links">
+            <a href="#">首页</a>
+            <a href="#features">功能特点</a>
+            <a href="#pricing" class="btn-buy">立即购买</a>
+        </nav>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <h1>企业级屏幕监控与自动化助手</h1>
+        <p>实时监控、自动截图、行为分析。为您的团队效率和安全保驾护航。轻量级部署，即时生效。</p>
+        <button class="buy-btn-large" style="width: auto; padding: 12px 40px;" onclick="alert('请向下滚动查看价格')">查看详情</button>
+    </section>
+
+    <!-- 2. 功能/商品页 (截图用) -->
+    <section id="features" class="features">
+        <div class="feature-card">
+            <span class="feature-icon">📸</span>
+            <h3>高清实时截图</h3>
+            <p>支持自定义频率自动截取屏幕画面，画质清晰，存储安全。</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🔍</span>
+            <h3>智能行为分析</h3>
+            <p>基于本地 AI 模型，自动识别工作状态与摸鱼行为，生成日报。</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🔒</span>
+            <h3>数据加密存储</h3>
+            <p>所有监控数据本地加密，仅授权用户可解密查看，保护隐私。</p>
+        </div>
+    </section>
+
+    <!-- 3. 价格与购买页 (核心截图用) -->
+    <section id="pricing" class="pricing">
+        <h2>选择适合您的版本</h2>
+        <div class="price-card">
+            <div class="badge">热销</div>
+            <h3>专业版 · 终身授权</h3>
+            <div class="price">¥9.90 <span>/ 永久</span></div>
+            <p style="color:#666; font-size:0.9rem;">限时特惠，原价 ¥99.00</p>
+            
+            <ul class="features-list">
+                <li>✅ 无限次屏幕截图</li>
+                <li>✅ 智能分析报告生成</li>
+                <li>✅ 终身免费升级</li>
+                <li>✅ 专属技术支持</li>
+                <li>✅ 多设备绑定 (最多3台)</li>
+            </ul>
+
+            <!-- 点击此按钮可显示下方的模拟支付框，用于截第三张图 -->
+            <button class="buy-btn-large" onclick="showPayModal()">立即支付 ¥9.90</button>
+            <p style="margin-top:15px; font-size:0.8rem; color:#999;">支持支付宝 / 微信支付</p>
+        </div>
+    </section>
+
+    <!-- 模拟支付弹窗 (第三张截图用) -->
+    <div class="modal-overlay" id="payModal">
+        <div class="pay-modal">
+            <h3>扫码完成支付</h3>
+            <p style="color:#666; font-size:0.9rem;">请使用支付宝扫描二维码</p>
+            <div class="qr-placeholder">
+                [此处显示支付宝二维码]
+            </div>
+            <p style="font-size:0.8rem; color:#ff4d4f;">订单号：20260307998822</p>
+            <button onclick="hidePayModal()" style="margin-top:10px; background:none; border:none; color:#666; cursor:pointer;">关闭</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ScreenGuard Studio. All rights reserved.</p>
+        <p>联系我们：support@screenguard.demo | 备案号：京ICP备XXXXXXXX号</p>
+    </footer>
+
+    <script>
+        function showPayModal() {
+            document.getElementById('payModal').style.display = 'flex';
+        }
+        function hidePayModal() {
+            document.getElementById('payModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
